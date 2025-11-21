@@ -1,0 +1,172 @@
+/* ==== LAYOUT PRINCIPAL PRESTAMOS ==== */
+
+.prestamos-container {
+  padding: 32px 80px;
+  padding-top: 24px;
+  min-height: calc(100vh - 120px);
+  background: #f9f5ff;
+}
+
+/* barra superior: filtro + botón */
+.prestamos-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.prestamos-filter-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prestamos-filter-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.prestamos-filter-select {
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 6px 14px;
+  font-size: 0.86rem;
+  outline: none;
+  background: linear-gradient(135deg, #f9fafb, #f3e8ff);
+  color: #374151;
+}
+
+/* botón morado tipo pill */
+.btn-nuevo-prestamo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.btn-nuevo-prestamo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(124, 58, 237, 0.55);
+  filter: brightness(1.03);
+}
+
+.btn-nuevo-icon {
+  font-size: 0.9rem;
+}
+
+/* tarjeta blanca donde va la tabla / mensaje */
+.prestamos-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #f3e8ff;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.06);
+  padding: 22px 28px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* mensaje vacío centrado */
+.prestamos-empty {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* tabla dentro de la tarjeta */
+.prestamos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.prestamos-table th,
+.prestamos-table td {
+  padding: 10px 8px;
+  text-align: left;
+}
+
+.prestamos-table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.prestamos-table tbody tr:nth-child(every) {
+  background: transparent;
+}
+
+.prestamos-table tbody tr:nth-child(odd) {
+  background: #faf5ff;
+}
+
+.prestamos-table tbody tr:hover {
+  background: #f3e8ff;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .prestamos-container {
+    padding: 20px 16px;
+  }
+
+  .prestamos-card {
+    padding: 16px;
+  }
+
+  .prestamos-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .btn-nuevo-prestamo {
+    align-self: flex-end;
+  }
+}
+/* ==== ESTADO DEL PRÉSTAMO (select) ==== */
+
+.prestamo-estado-select {
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  outline: none;
+  background: linear-gradient(135deg, #f9fafb, #f3e8ff);
+  color: #374151;
+  cursor: pointer;
+}
+
+/* Quitar borde azul feo en algunos navegadores */
+.prestamo-estado-select:focus {
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+  border-color: #7c3aed;
+}
+
+/* Colores dentro del dropdown (no todos los navegadores lo respetan igual) */
+.prestamo-estado-select option[value="PENDIENTE"] {
+  color: #92400e;
+  background-color: #fef3c7;
+}
+
+.prestamo-estado-select option[value="PAGADO"] {
+  color: #065f46;
+  background-color: #d1fae5;
+}
+
+.prestamo-estado-select option[value="VENCIDO"] {
+  color: #b91c1c;
+  background-color: #fee2e2;
+}

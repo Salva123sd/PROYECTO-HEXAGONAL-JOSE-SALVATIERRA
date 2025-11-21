@@ -12,11 +12,8 @@ import org.springframework.stereotype.Component;
 
 import com.mibanquito.dominio.modelo.Usuario;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
-import io.jsonwebtoken.JwtException;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.*;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Component
@@ -26,10 +23,12 @@ public class JwtUtil {
     private String jwtSecret;
 
     @Value("${jwt.expiration}")
-    private int jwtExpiration;
+    private long jwtExpiration;
 
+    // Genera la clave a partir del secreto Base64
     private Key key() {
-        return Keys.hmacShaKeyFor(jwtSecret.getBytes());
+        // ESTO REQUIERE QUE jwtSecret SEA BASE64 VÁLIDO
+        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }
 
     public String generateJwtToken(Authentication authentication) {
@@ -43,7 +42,7 @@ public class JwtUtil {
                 .setSubject(userPrincipal.getUsername())
                 .claim("roles", roles)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date((new Date()).getTime() + jwtExpiration))
+                .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(key(), SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -56,25 +55,31 @@ public class JwtUtil {
                     .parseClaimsJws(token)
                     .getBody()
                     .getSubject();
+
         } catch (ExpiredJwtException e) {
+            System.out.println("JWT expirado");
             throw new RuntimeException("Token expirado");
         } catch (JwtException e) {
+            System.out.println("JWT inválido: " + e.getMessage());
             throw new RuntimeException("Token inválido");
         }
     }
 
-    public boolean validateJwtToken(String authToken) {
+    public boolean validateJwtToken(String token) {
         try {
-            Claims claims = Jwts.parserBuilder()
+            Jwts.parserBuilder()
                     .setSigningKey(key())
                     .build()
-                    .parseClaimsJws(authToken)
-                    .getBody();
+                    .parseClaimsJws(token);
 
-            return !claims.getExpiration().before(new Date());
+            return true;
 
+        } catch (ExpiredJwtException e) {
+            System.out.println("⛔ Token expirado");
         } catch (JwtException e) {
-            return false;
+            // ESTA LÍNEA DEBE APARECER AHORA QUE EL SECRETO ES VÁLIDO (si la firma no coincide)
+            System.out.println("⛔ Token inválido: " + e.getMessage());
         }
+        return false;
     }
 }

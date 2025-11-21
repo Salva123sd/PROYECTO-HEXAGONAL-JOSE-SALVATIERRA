@@ -8,16 +8,19 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "usuarios")
-@Data               // 🔥 Genera getters, setters, equals, hashCode, toString
-@NoArgsConstructor  // 🔥 Constructor vacío
-@AllArgsConstructor // 🔥 Constructor con todos los argumentos
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class UsuarioEntidad {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // 🔥 CAMBIO CRÍTICO AQUÍ: Cambiamos IDENTITY a AUTO para mayor compatibilidad
+    // IDENTITY es a menudo específico de MySQL; AUTO se adapta mejor a otros ORMs/DBs (como PostgreSQL)
+    @GeneratedValue(strategy = GenerationType.AUTO) 
     private Long id;
 
-    private String nombreCompleto;
+    // Aseguramos que los nombres de las propiedades coincidan con los de la DB
+    private String nombreCompleto; 
     private String negocio;
 
     @Column(unique = true)

@@ -17,6 +17,7 @@ import java.io.InputStream;
 import java.util.List;
 
 @RestController
+@RequestMapping("/api")
 public class DocumentoControlador {
 
     private final SubirDocumentoCasoUso subirDocumentoCasoUso;
@@ -34,24 +35,30 @@ public class DocumentoControlador {
         this.almacenamiento = almacenamiento;
     }
 
-    @PostMapping("/prestamos/{prestamoId}/documentos")
+    @PostMapping(
+            value = "/prestamos/{prestamoId}/documentos",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
     public ResponseEntity<Long> subirDocumento(
             @PathVariable Long prestamoId,
-            @RequestParam("file") MultipartFile file) throws Exception {
+            @RequestParam("archivo") MultipartFile archivo) throws Exception {
 
-        try (InputStream datos = file.getInputStream()) {
+        try (InputStream datos = archivo.getInputStream()) {
+
             Long id = subirDocumentoCasoUso.subir(
                     prestamoId,
-                    file.getOriginalFilename(),
-                    file.getSize(),
+                    archivo.getOriginalFilename(),
+                    archivo.getSize(),
                     datos
             );
+
             return ResponseEntity.ok(id);
         }
     }
 
     @GetMapping("/prestamos/{prestamoId}/documentos")
     public ResponseEntity<List<DocumentoResponse>> listarDocumentos(@PathVariable Long prestamoId) {
+
         List<DocumentoResponse> docs = listarDocumentosCasoUso.listarPorPrestamo(prestamoId)
                 .stream()
                 .map(d -> new DocumentoResponse(
@@ -67,6 +74,7 @@ public class DocumentoControlador {
 
     @GetMapping("/documentos/{id}/download")
     public ResponseEntity<InputStreamResource> descargar(@PathVariable Long id) {
+
         DocumentoPrestamo doc = documentoRepositorio.buscarPorId(id)
                 .orElseThrow(() -> new RuntimeException("Documento no encontrado"));
 

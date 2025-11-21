@@ -2,7 +2,6 @@ package com.mibanquito.infraestructura.persistencia.entidad;
 
 import com.mibanquito.dominio.modelo.DocumentoPrestamo;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,9 +9,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "documentos_prestamo")
-@Data               // 🔥 Genera getters, setters, equals, hashCode y toString
-@NoArgsConstructor  // 🔥 Constructor vacío
-@AllArgsConstructor // 🔥 Constructor con todos los argumentos
+@Data
+@NoArgsConstructor
 public class DocumentoEntidad {
 
     @Id
@@ -28,24 +26,31 @@ public class DocumentoEntidad {
     private Long tamanioBytes;
     private LocalDateTime fechaSubida;
 
-    // 🔁 Dominio → Entidad
+    // =============================
+    //      Dominio → Entidad
+    // =============================
     public static DocumentoEntidad desdeDominio(DocumentoPrestamo d) {
-        PrestamoEntidad ref = new PrestamoEntidad();
-        ref.setId(d.getPrestamoId());  // debe existir setId() en PrestamoEntidad
 
-        return new DocumentoEntidad(
-                d.getId(),
-                ref,
-                d.getNombreArchivo(),
-                d.getRutaArchivo(),
-                d.getTamanioBytes(),
-                d.getFechaSubida()
-        );
+        PrestamoEntidad refPrestamo = new PrestamoEntidad();
+        refPrestamo.setId(d.getPrestamoId());
+
+        DocumentoEntidad entidad = new DocumentoEntidad();
+        entidad.setId(d.getId());
+        entidad.setPrestamo(refPrestamo);
+        entidad.setNombreArchivo(d.getNombreArchivo());
+        entidad.setRutaArchivo(d.getRutaArchivo());
+        entidad.setTamanioBytes(d.getTamanioBytes());
+        entidad.setFechaSubida(d.getFechaSubida());
+
+        return entidad;
     }
 
-    // 🔁 Entidad → Dominio
+    // =============================
+    //      Entidad → Dominio
+    // =============================
     public DocumentoPrestamo haciaDominio() {
-        Long prestamoId = (prestamo != null) ? prestamo.getId() : null;
+
+        Long prestamoId = (prestamo != null ? prestamo.getId() : null);
 
         return new DocumentoPrestamo(
                 id,

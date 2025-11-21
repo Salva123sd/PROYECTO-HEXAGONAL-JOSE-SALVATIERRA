@@ -19,9 +19,8 @@ public class DocumentoRepositorioAdaptador implements DocumentoRepositorioPuerto
     }
 
     @Override
-    public DocumentoPrestamo guardar(DocumentoPrestamo doc) {
-        DocumentoEntidad entidad = DocumentoEntidad.desdeDominio(doc);
-        return jpa.save(entidad).haciaDominio();
+    public DocumentoPrestamo guardar(DocumentoPrestamo d) {
+        return jpa.save(DocumentoEntidad.desdeDominio(d)).haciaDominio();
     }
 
     @Override
